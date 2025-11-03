@@ -1,9 +1,9 @@
-import 'package:asset_manager/persistance/file_handler.dart';
-import 'package:asset_manager/persistance/local_storage.dart';
-import 'package:asset_manager/register/asset_register.dart';
-import 'package:asset_manager/services/asset_management/app_asset.dart';
-import 'package:asset_manager/services/asset_management/asset_loader.dart';
-import 'package:asset_manager/utils/logger.dart';
+import 'package:flutter_remote_asset_manager/persistance/file_handler.dart';
+import 'package:flutter_remote_asset_manager/persistance/local_storage.dart';
+import 'package:flutter_remote_asset_manager/register/asset_register.dart';
+import 'package:flutter_remote_asset_manager/services/asset_management/app_asset.dart';
+import 'package:flutter_remote_asset_manager/services/asset_management/asset_loader.dart';
+import 'package:flutter_remote_asset_manager/utils/logger.dart';
 import 'package:path_provider/path_provider.dart';
 
 class AbstractAssetDownloader {

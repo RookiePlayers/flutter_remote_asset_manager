@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:asset_manager/utils/logger.dart';
+import 'package:flutter_remote_asset_manager/utils/logger.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart' as sqflite;
 
@@ -26,11 +26,7 @@ class LocalStorage {
     final path = p.join(dbDir, 'local_storage.db'); // ✅ proper join
     Logger.info('[DB] Opening: $path');
 
-    return await sqflite.openDatabase(
-      path,
-      version: 1,
-      onCreate: _onCreate,
-    );
+    return await sqflite.openDatabase(path, version: 1, onCreate: _onCreate);
   }
 
   Future _onCreate(sqflite.Database db, int version) async {
@@ -41,10 +37,13 @@ class LocalStorage {
     required String tableName,
     required Map<String, dynamic> item,
   }) async {
-    final columns = item.keys.where((k) => k != 'id').map((key) {
-      if (item[key] is bool) return '$key TINYINT';
-      return '$key TEXT';
-    }).join(', ');
+    final columns = item.keys
+        .where((k) => k != 'id')
+        .map((key) {
+          if (item[key] is bool) return '$key TINYINT';
+          return '$key TEXT';
+        })
+        .join(', ');
 
     final db = await database;
     final tableExists = await db.rawQuery(
@@ -132,16 +131,9 @@ class LocalStorage {
     );
   }
 
-  Future<bool> exists({
-    required String tableName,
-    required String id,
-  }) async {
+  Future<bool> exists({required String tableName, required String id}) async {
     final db = await database;
-    final result = await db.query(
-      tableName,
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+    final result = await db.query(tableName, where: 'id = ?', whereArgs: [id]);
     return result.isNotEmpty;
   }
 

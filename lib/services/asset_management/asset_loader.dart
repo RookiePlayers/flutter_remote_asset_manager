@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:math';
-import 'package:asset_manager/services/asset_management/app_asset.dart';
-import 'package:asset_manager/utils/md5_verifier.dart';
+import 'package:flutter_remote_asset_manager/services/asset_management/app_asset.dart';
+import 'package:flutter_remote_asset_manager/utils/md5_verifier.dart';
 import 'package:dio/dio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;

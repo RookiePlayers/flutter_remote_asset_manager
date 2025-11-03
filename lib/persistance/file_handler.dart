@@ -1,14 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:asset_manager/models/iserializable.dart';
+import 'package:flutter_remote_asset_manager/models/iserializable.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 
-enum FileExistenceFilter {
-  onlyExisting,
-  onlyNonExisting,
-  both,
-}
+enum FileExistenceFilter { onlyExisting, onlyNonExisting, both }
 
 class FileHandler {
   // Singleton
@@ -33,10 +29,7 @@ class FileHandler {
   }
 
   // Write or update an entry
-  Future<void> writeData({
-    ISerializable? data,
-    required String key,
-  }) async {
+  Future<void> writeData({ISerializable? data, required String key}) async {
     final fl = await file;
 
     if (data != null) {
@@ -56,8 +49,7 @@ class FileHandler {
         if (await fl.exists()) {
           final content = await fl.readAsString();
           if (content.isNotEmpty) {
-            cachedLoadedData =
-                Map<String, String>.from(jsonDecode(content));
+            cachedLoadedData = Map<String, String>.from(jsonDecode(content));
           }
         }
       }
