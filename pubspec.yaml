@@ -1,0 +1,27 @@
+name: flutter_remote_asset_manager
+description: "A lightweight Flutter/Dart asset management library for downloading, verifying, caching, and syncing files from a cdn or url"
+version: 0.0.1
+homepage: "https://github.com/RookiePlayers/flutter_remote_asset_manager.git"
+
+environment:
+  sdk: ^3.9.2
+  flutter: ">=1.17.0"
+
+dependencies:
+  chalkdart: ^3.0.5
+  dio: ^5.9.0
+  flutter:
+    sdk: flutter
+  json_annotation: ^4.9.0
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  sqflite: ^2.4.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  crypto: ^3.0.6
+  flutter_lints: ^5.0.0
+  build_runner: ^2.10.1
+  json_serializable: ^6.11.1
+
