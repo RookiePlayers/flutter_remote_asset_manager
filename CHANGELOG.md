@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2
+- removed logger from exports, use my in depth logger package instead. [ruki_logger](https://pub.dev/packages/ruki_logger)
+
 ## 0.1.1
 - updated library to export all functionalities
 - fix: libraries not exported
