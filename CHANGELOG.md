@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+- Auto registration added, assets are now registered automatically based on the asset given into the downloader.
+- Comment docs added given better context
+
 ## 0.1.2
 - removed logger from exports, use my in depth logger package instead. [ruki_logger](https://pub.dev/packages/ruki_logger)
 
