@@ -1,25 +1,26 @@
 # Asset Manager Library
 
-A lightweight Flutter/Dart asset management library that supports downloading, verifying, caching, and syncing files from REST or GraphQL endpoints.  
-It’s designed for applications that need **reliable offline asset persistence**, such as games, media apps, or travel experiences.
+A lightweight, testable Flutter/Dart library for managing offline assets.  
+Supports downloading, verifying, caching, and syncing files from REST or GraphQL endpoints.  
+Ideal for apps that require **reliable offline asset persistence** (e.g., games, media, travel).
 
 ---
 
 ## Features
 
-- ✅ Concurrent multi-file downloads
-- ✅ Retry logic with exponential backoff
-- ✅ Progress, completion, and failure callbacks
-- ✅ Local caching under app documents directory (`<app-docs>/assets/<path>`)
-- ✅ Syncs local DB with actual files on disk
-- ✅ Simple, testable architecture (no native dependencies)
-- ✅ Works with REST or GraphQL backends (via `urlResolver`)
+- Concurrent multi-file downloads
+- Retry logic with exponential backoff
+- Progress, completion, and failure callbacks
+- Local caching under app documents directory (`<app-docs>/assets/<path>`)
+- Syncs local DB with files on disk
+- No native dependencies
+- Works with REST or GraphQL backends (via `urlResolver`)
 
 ---
 
 ## Installation
 
-Add dependencies to your `pubspec.yaml`:
+Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
@@ -39,7 +40,9 @@ dev_dependencies:
 
 ## Quick Start
 
-### Define your `AppAsset` model
+### Define Your `AppAsset` Model
+
+Your asset model should look like:
 
 ```dart
 class AppAsset {
@@ -114,9 +117,9 @@ await downloader.downloadAssets(
 );
 ```
 
-This wrapper:
-- Syncs with your local database (via `LocalStorage`).
-- Deletes invalid entries when files are missing.
+This approach:
+- Syncs with your local database (`LocalStorage`).
+- Removes missing files from the DB.
 - Tracks total bytes and overall progress.
 
 ---
@@ -130,7 +133,7 @@ if (!allDownloaded) {
 }
 ```
 
-This checks the assets listed in your `AssetRegister` and verifies all are downloaded.
+Checks if all assets registered in your `AssetRegister` are downloaded.
 
 ---
 
@@ -152,15 +155,14 @@ lib/
 
 ## Extending
 
-### Add Checksum Verification (Optional)
-Add a `hash` field to `AppAsset` and compute its MD5 or SHA-256 after download to ensure file integrity.
-
-### Add Resume Support (Optional)
-If your backend supports range requests, add the `Range` header for partial downloads.
+- **Checksum Verification:**  
+  Add a `hash` field to `AppAsset` and verify file integrity after download (MD5/SHA-256).
+- **Resume Support:**  
+  If your backend supports range requests, add the `Range` header for partial downloads.
 
 ---
 
-## Example Integration with a REST API
+## Example: Integrate with a REST API
 
 ```dart
 final response = await Dio().get("https://api.example.com/assets");
@@ -178,10 +180,44 @@ await AssetLoader.downloadAssetList(
 
 ## Utility Classes
 
-- **FileHandler** → JSON cache handler with `checkFilesExist()`.
-- **LocalStorage** → Local DB wrapper for asset persistence.
-- **AssetLoader** → Core downloader, retry logic, progress events.
-- **AssetManagerDownloader** → High-level manager with DB + disk sync.
+- **FileHandler:** JSON cache handler with `checkFilesExist()`
+- **LocalStorage:** Local DB wrapper for asset persistence
+- **AssetLoader:** Core downloader, retry logic, progress events
+- **AssetManagerDownloader:** High-level manager with DB + disk sync
+
+---
+
+## Registering Assets
+
+Register assets you want to use and access them from the registry.  
+The registry acts as a checklist—ensuring all assets you need are available and downloaded to the correct paths.
+
+You can register assets manually or automatically:
+
+```dart
+// Register a single asset
+AssetRegister.instance.register("assetX", "assets/images/zz");
+
+// Register multiple assets
+AssetRegister.instance.registerAll({
+  "assetX": "assets/images/zz",
+  "assetY": "assets/images/yy",
+});
+```
+
+To auto-register from a list of `AppAsset` objects (no manual registration required):
+
+```dart
+AssetRegister.instance.autoRegisterUsingAppAsset(myAssets);
+```
+
+**Pros:**
+- Assets are automatically registered before download.
+- With a consistent `AppAsset` schema (possibly stored externally), you ensure only valid assets are downloaded.
+
+**Cons:**
+- If you don’t keep a record of required assets, you may lose reference in your codebase (but you can always get all registered keys).
+- All assets must conform to the `AppAsset` model.
 
 ---
 
